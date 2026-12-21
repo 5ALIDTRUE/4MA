@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#090909">
+  <title>دخول المتدربين | 4MA GYM &amp; CAFFE</title>
+  <link rel="icon" type="image/png" href="/static/assets/favicon.png">
+  <link rel="apple-touch-icon" href="/static/assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap">
+  <link rel="stylesheet" href="/static/styles.css?v=25">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/" aria-label="4MA GYM & CAFFE">
+    <img src="/static/assets/logo.webp" width="48" height="48" alt="">
+    <span><b>4MA</b><small>MEMBERS</small></span>
+  </a>
+  <div class="admin-bar"><a href="/">العودة للموقع</a><button id="logout" class="btn outline" hidden>خروج</button></div>
+</header>
+
+<main class="section member">
+  <div id="login-box" class="admin-box">
+    <h3>🔑 دخول المتدربين</h3>
+    <p class="muted">اكتب الكود اللي الكوتش أداهولك عشان تشوف تمرينك وأكلك وتكلّم الكوتش.</p>
+    <form id="login-form" class="lead-form">
+      <input id="code" dir="ltr" placeholder="4MA-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" required aria-label="كود المتدرب">
+      <button class="btn gold">دخول</button>
+      <small id="login-status" class="err" role="alert"></small>
+    </form>
+    <p class="fine">معندكش كود؟ كلّم الإدارة أو اشترك من <a href="/#chat">الموقع</a>.</p>
+  </div>
+
+  <div id="app" hidden>
+    <div class="m-head">
+      <div><span class="eyebrow" id="m-sys"></span><h2 id="m-name"></h2><p class="muted" id="m-sub"></p></div>
+      <div class="m-stat"><b id="m-done">0</b><span>تمرين خلّصته</span></div>
+    </div>
+    <dl class="m-card">
+      <div><dt>الاسم</dt><dd id="acc-name"></dd></div>
+      <div><dt>الكود</dt><dd id="acc-code" dir="ltr"></dd></div>
+      <div><dt>الاشتراك هيخلص</dt><dd id="acc-end"></dd></div>
+    </dl>
+    <div id="m-sessions" class="an-block m-sessions"></div>
+    <div id="m-club" class="club">
+      <div id="c-top" class="an-block"></div>
+      <div id="c-weight" class="an-block"></div>
+      <div id="c-leaders" class="an-block"></div>
+      <div class="an-block">
+        <h4>💪 أرقامك القياسية</h4>
+        <div id="c-best" class="best-grid"></div>
+        <form id="rec-form" class="rec-form" autocomplete="off">
+          <select id="rec-lift" aria-label="التمرين"></select>
+          <input id="rec-kg" type="number" min="1" max="500" step="0.5" placeholder="الوزن (كجم)" aria-label="الوزن بالكيلو" required>
+          <button class="btn gold">سجّل</button>
+        </form>
+        <small id="rec-status" class="muted" role="status"></small>
+        <div id="c-records"></div>
+      </div>
+    </div>
+    <div id="m-attend" class="m-notes" hidden></div>
+    <div id="sub-banner" class="m-sub" hidden role="status"></div>
+    <div id="m-notes" class="m-notes" hidden></div>
+    <div class="tabs" role="tablist">
+      <button class="tab" data-mtab="workout">🏋️ التمارين</button>
+      <button class="tab" data-mtab="meals">🥗 أكلي</button>
+      <button class="tab" data-mtab="gym">🏷️ الأسعار والخدمات</button>
+      <button class="tab" data-mtab="coach">💬 الكوتش<i id="coach-badge" class="badge" hidden></i></button>
+    </div>
+
+    <section id="mp-workout" hidden>
+      <div id="day-tabs" class="day-tabs" role="tablist" aria-label="أيام التمرين"></div>
+      <div id="day-view" aria-live="polite"></div>
+      <div class="m-actions"><button id="done-btn" class="btn gold" type="button" hidden></button><small id="done-status" role="status"></small></div>
+      <div id="goal-note" class="muted"></div>
+      <h3 class="sec">آخر تمارينك</h3>
+      <div id="logs" class="log-list"></div>
+    </section>
+
+    <section id="mp-meals" hidden>
+      <div id="meals"></div>
+      <p class="fine" id="meal-note"></p>
+    </section>
+
+    <section id="mp-gym" hidden>
+      <div id="gym-cards" aria-live="polite"></div>
+    </section>
+
+    <section id="mp-coach" hidden>
+      <div id="coach-log" class="convo coach-log" role="log" aria-live="polite"></div>
+      <form id="coach-form" class="composer-lite" autocomplete="off">
+        <input id="coach-input" maxlength="1000" placeholder="اكتب للكوتش..." aria-label="رسالتك للكوتش" required>
+        <button class="btn gold" id="coach-send">إرسال</button>
+      </form>
+      <small id="coach-status" class="muted" role="status"></small>
+    </section>
+    <p class="fine" id="disclaimer"></p>
+  </div>
+</main>
+<script src="/static/member.js?v=5"></script>
+<script src="/static/feedback.js"></script>
+</body>
+</html>

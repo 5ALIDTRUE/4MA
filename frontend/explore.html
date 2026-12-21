@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090909">
+  <title>التمارين والخدمات | 4MA GYM &amp; CAFFE</title>
+  <link rel="icon" type="image/png" href="/static/assets/favicon.png">
+  <link rel="apple-touch-icon" href="/static/assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap">
+  <link rel="stylesheet" href="/static/styles.css?v=25">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/" aria-label="4MA GYM & CAFFE">
+    <img src="/static/assets/logo.webp" width="48" height="48" alt="">
+    <span><b>4MA</b><small>GYM &amp; CAFFE</small></span>
+  </a>
+  <div class="admin-bar"><a href="/">الرئيسية</a><a href="/member">دخول المتدربين</a></div>
+</header>
+
+<main class="section explore">
+  <div class="section-head">
+    <span class="eyebrow">TRAINING &amp; SERVICES</span>
+    <h1 class="x-title">التمارين <em>والخدمات</em></h1>
+    <p>اختار نظامك. Push/Pull/Legs وArnold Split مفتوحين للكل، والمدرب الخاص محتاج تسجيل دخول.</p>
+  </div>
+
+  <section id="x-training" class="x-sec">
+    <div class="sys-cards" id="sys-cards"><p class="muted">جارٍ التحميل...</p></div>
+
+    <section id="coach-gate" class="admin-box gate" hidden>
+      <h3>🔒 المدرب الخاص للمسجّلين بس</h3>
+      <p class="muted">ادخل بكود المتدرب اللي الكوتش أداهولك. معندكش كود؟ <a href="/#chat">كلّم المساعد</a> أو الإدارة.</p>
+      <div class="lm-tabs" role="tablist">
+        <button type="button" class="on" data-gm="member" role="tab">متدرب (بالكود)</button>
+        <button type="button" data-gm="staff" role="tab">الإدارة / الكوتش</button>
+      </div>
+      <form id="gm-member" class="lead-form" autocomplete="off">
+        <input id="gm-code" dir="ltr" placeholder="4MA-XXXX-XXXX" autocapitalize="characters" spellcheck="false" maxlength="40" required aria-label="كود المتدرب">
+        <button class="btn gold">دخول</button>
+      </form>
+      <form id="gm-staff" class="lead-form" autocomplete="off" hidden>
+        <input id="gm-user" placeholder="اسم المستخدم" autocomplete="username" required aria-label="اسم المستخدم">
+        <input id="gm-pass" type="password" placeholder="كلمة المرور" autocomplete="current-password" required aria-label="كلمة المرور">
+        <button class="btn gold">دخول</button>
+      </form>
+      <small id="gate-status" class="err" role="alert" style="display:block;min-height:1.2em"></small>
+    </section>
+
+    <div class="sys-panel" id="sys-panel" aria-live="polite" hidden></div>
+  </section>
+
+  <section id="x-services" class="x-sec">
+    <h2 class="sec">الأسعار <em>والخدمات</em></h2>
+    <div id="pricing-groups"></div>
+    <p class="muted" id="no-cards" hidden>الأسعار والخدمات هتتضاف قريب. كلّم المساعد لو عايز تعرف حاجة دلوقتي.</p>
+    <div class="sys-cta"><a class="btn gold" href="/#chat">عايز أشترك</a></div>
+  </section>
+</main>
+<script src="/static/explore.js?v=2"></script>
+<script src="/static/feedback.js"></script>
+</body>
+</html>

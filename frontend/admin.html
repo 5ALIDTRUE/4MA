@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#090909">
+  <title>إدارة 4MA</title>
+  <link rel="icon" type="image/png" href="/static/assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap">
+  <link rel="stylesheet" href="/static/styles.css?v=25">
+</head>
+<body>
+<header class="topbar admin-top">
+  <a class="brand" href="/"><span><b>4MA</b><small>ADMIN PANEL</small></span></a>
+  <div class="admin-bar"><span id="role-pill" class="role-pill" hidden></span><a href="/">العودة للموقع</a><button id="logout" class="btn outline" hidden>خروج</button></div>
+</header>
+<main class="admin-main">
+  <div class="admin-head"><h2>لوحة إدارة <em>4MA</em></h2><p class="muted" id="admin-sub">متابعة المتدربين والمحادثات والاشتراكات في مكان واحد.</p></div>
+
+  <div id="login-box" class="admin-box">
+    <h3>تسجيل الدخول</h3>
+    <p class="muted">صاحب الجيم يدخل بحساب الإدارة، والكوتش بحسابه الخاص.</p>
+    <form id="login-form" class="lead-form">
+      <input id="username" placeholder="اسم المستخدم" autocomplete="username" required aria-label="اسم المستخدم">
+      <input id="password" type="password" placeholder="كلمة المرور" autocomplete="current-password" required aria-label="كلمة المرور">
+      <button class="btn gold">دخول</button>
+      <small id="login-status" class="err" role="alert"></small>
+    </form>
+  </div>
+
+  <div id="dashboard" hidden>
+    <div class="tabs" role="tablist">
+      <button class="tab on" data-tab="analytics">📊 الإحصائيات</button>
+      <button class="tab" data-tab="convs" data-role="owner">💬 المحادثات<i id="conv-badge" class="badge" hidden></i></button>
+      <button class="tab" data-tab="unanswered" data-role="owner">❓ أسئلة تنتظر ردك<i id="un-badge" class="badge" hidden></i></button>
+      <button class="tab" data-tab="fb" data-role="owner">💡 الآراء والشات<i id="fb-badge" class="badge" hidden></i></button>
+      <button class="tab" data-tab="done" data-role="owner">✅ تم الإنجاز</button>
+      <button class="tab" data-tab="pay" data-role="owner">🧾 طلبات الدفع<i id="pay-badge" class="badge" hidden></i></button>
+      <button class="tab" data-tab="members">🏋️ المتدربين<i id="mem-badge" class="badge" hidden></i></button>
+      <button class="tab" data-tab="faq" data-role="owner">📚 الأسئلة الشائعة</button>
+      <button class="tab" data-tab="cards" data-role="owner">🏷️ الأسعار والخانات</button>
+      <button class="tab" data-tab="leads" data-role="owner">📲 طلبات التواصل</button>
+      <button class="tab" data-tab="settings" data-role="owner">⚙️ بيانات الجيم</button>
+    </div>
+
+    <div class="pane" id="pane-analytics">
+      <div class="row-between"><p class="muted" id="an-note">أرقام حيّة من المتدربين والتمارين والاشتراكات.</p><button id="an-refresh" class="mini" type="button">تحديث ↻</button></div>
+      <div id="analytics"></div>
+    </div>
+
+    <div class="pane" id="pane-cards" hidden data-role="owner">
+      <p class="muted">كل خانة بتظهر للعملاء في الموقع وللمتدربين في صفحتهم، ومساعد 4MA بيجاوب منها. اضغط على نوع الخانة اللي عايز تضيفها، واكتب عنوانها وسعرها وتفاصيلها. تقدر تعدّلها أو تخفيها أو ترتّبها في أي وقت.</p>
+      <div id="card-add-btns" class="card-add-btns"></div>
+      <form id="card-form" class="m-form card-form" hidden>
+        <input id="card-id" type="hidden">
+        <div class="two">
+          <label>نوع الخانة<select id="card-cat"></select></label>
+          <label>تظهر لـ<select id="card-aud"><option value="public">الموقع + المتدربين</option><option value="members">المتدربين فقط</option></select></label>
+        </div>
+        <div class="two">
+          <label>العنوان<input id="card-title" maxlength="100" required placeholder="مثال: اشتراك شهري"></label>
+          <label>السعر (اختياري)<input id="card-price" maxlength="60" placeholder="مثال: 300 جنيه"></label>
+        </div>
+        <label>التفاصيل<textarea id="card-content" maxlength="2000" placeholder="مثال: دخول مفتوح 24 ساعة + استخدام كل الأجهزة"></textarea></label>
+        <label class="inline"><input id="card-visible" type="checkbox" checked> ظاهرة (شيل العلامة لإخفائها بدون حذف)</label>
+        <div class="row"><button class="btn gold" id="card-save">حفظ الخانة</button><button type="button" id="card-cancel" class="btn outline">إلغاء</button><small id="card-status" class="muted" role="status"></small></div>
+      </form>
+      <div id="card-list"></div>
+    </div>
+
+    <div class="pane" id="pane-faq" hidden data-role="owner">
+      <p class="muted">إجابات تضيفها بنفسك، ولها الأولوية على كل ردود المساعد. اكتب كلمات مفتاحية مفصولة بفواصل لتحسين المطابقة.</p>
+      <form id="faq-form" class="setting">
+        <input id="faq-id" type="hidden">
+        <input id="faq-q" placeholder="السؤال (مثال: فيه حمام سباحة؟)" maxlength="300" required aria-label="السؤال">
+        <textarea id="faq-a" placeholder="الإجابة" maxlength="2000" required aria-label="الإجابة"></textarea>
+        <input id="faq-k" placeholder="كلمات مفتاحية (مثال: حمام سباحة, بسين, سباحة)" maxlength="300" aria-label="كلمات مفتاحية">
+        <label class="inline faq-send" id="faq-send-wrap" hidden><input id="faq-send" type="checkbox" checked> ابعت الإجابة دي للعميل اللي سأل في محادثته</label>
+        <div class="row"><button class="btn gold">حفظ</button><button type="button" id="faq-cancel" class="btn outline" hidden>إلغاء التعديل</button><small id="faq-status" class="muted"></small></div>
+      </form>
+      <div id="faq-list" class="list"></div>
+    </div>
+    <div class="pane" id="pane-members" hidden>
+      <p class="muted" data-role="owner">أنشئ متدرب، اختار له النظام (Push/Pull/Legs • Arnold • مدرب خاص) وحدّد اشتراكه، وابعتله كوده. هو يدخل من <b>/member</b> يشوف تمرينه وأكله واشتراكه والأسعار ويكلّم الكوتش.</p>
+      <p class="muted" data-role="coach">اختار متدرب واكتب له التمرين والأكل والملاحظات، وردّ على رسايله.</p>
+      <div class="split"><div><button id="mem-new" class="btn gold" type="button" data-role="owner">+ متدرب جديد</button><div id="mem-list" class="list"></div></div><div id="mem-detail" class="muted">اختر متدرب أو أنشئ واحد جديد.</div></div>
+    </div>
+    <div class="pane" id="pane-unanswered" hidden data-role="owner">
+      <p class="muted">أي سؤال المساعد معرفش يجاوبه بيتحوّل هنا تلقائياً (وبييجيلك إشعار على تليجرام). ردّ على العميل مباشرة، أو ضيف الإجابة كسؤال شائع عشان المساعد يجاوبها بنفسه المرة الجاية، أو اضغط «تم» لو مش محتاجة.</p>
+      <div id="unanswered-list" class="list"></div>
+    </div>
+    <div class="pane" id="pane-convs" hidden data-role="owner">
+      <div class="inbox" id="inbox">
+        <aside class="inbox-list">
+          <div class="inbox-tools"><b>كل المحادثات</b><button id="conv-refresh" class="mini" type="button">تحديث ↻</button><button id="conv-clear" class="mini" type="button">🗑 مسح الكل</button></div>
+          <div id="conv-list" class="list"></div>
+        </aside>
+        <section id="conv-view" class="inbox-view"><div class="inbox-empty"><span>💬</span><p>اختار محادثة من القائمة عشان تشوفها وتردّ على العميل.</p></div></section>
+      </div>
+    </div>
+    <div class="pane" id="pane-fb" hidden data-role="owner">
+      <p class="muted">المحادثات المحذوفة بتتحسب من بعد التحديث ده، من غير حفظ محتواها.</p>
+      <h4>آراء واقتراحات الناس</h4>
+      <div id="fb-list" class="list"></div>
+      <div id="chat-stats"></div>
+    </div>
+    <div class="pane" id="pane-done" hidden data-role="owner">
+      <p class="muted">شيل علامة الصح عشان ترجّع أي حاجة لمكانها.</p>
+      <div id="done-list" class="list"></div>
+    </div>
+    <div class="pane" id="pane-pay" hidden data-role="owner">
+      <p class="muted">اتأكد إن المبلغ وصل فعلاً في حسابك قبل ما توافق، الصورة لوحدها مش دليل.</p>
+      <div id="pay-list" class="list"></div>
+    </div>
+    <div class="pane" id="pane-leads" hidden data-role="owner">
+      <p><button id="export" class="btn outline" type="button">تصدير CSV</button></p>
+      <div class="table-wrap"><table><thead><tr><th>الاسم</th><th>الهاتف</th><th>الهدف</th><th>التاريخ (UTC)</th><th>تم</th></tr></thead><tbody id="leads"></tbody></table></div>
+    </div>
+    <div class="pane" id="pane-settings" hidden data-role="owner">
+      <p class="muted">المساعد والموقع يستخدمان هذه البيانات مباشرة.</p>
+      <div id="settings" class="settings-grid"></div>
+    </div>
+  </div>
+</main>
+<script src="/static/admin.js?v=21"></script>
+<script src="/static/admin_fb.js?v=2"></script>
+<script src="/static/admin_pay.js"></script>
+</body>
+</html>

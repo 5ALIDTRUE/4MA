@@ -1,0 +1,15 @@
+#fb-open{position:fixed;right:16px;bottom:calc(90px + env(safe-area-inset-bottom,0px));z-index:40;background:#d4af37;color:#111;border:0;border-radius:99px;padding:10px 16px;font:700 14px Cairo,sans-serif;cursor:pointer}
+#fb-box{width:min(92vw,380px);background:#141414;color:#f5f5f5;border:1px solid #d4af37;border-radius:14px;padding:18px;font-family:Cairo,sans-serif}
+#fb-box::backdrop{background:#000a}
+#fb-form{display:grid;gap:10px}
+#fb-form h3{margin:0}
+#fb-form :is(input,select,textarea){background:#222;color:#fff;border:1px solid #444;border-radius:8px;padding:10px;font:inherit}
+#fb-form button{background:#d4af37;color:#111;border:0;border-radius:8px;padding:8px 18px;font:700 14px Cairo,sans-serif;margin-inline-end:8px;cursor:pointer}
+#chat-clear{width:auto;padding:0 8px;font-size:12px;white-space:nowrap}
+.sub-code{display:block;font-size:30px;color:#d4af37;margin:8px 0;user-select:all}
+/* زرار رأيك جوه الشات تحت خانة الكتابة */
+.chat-panel #fb-open{position:static;align-self:center;flex:none;background:transparent;color:#d4af37;border:1px solid #d4af3766;padding:5px 16px;margin:0 0 6px;font-size:12px}
+.chat-panel .composer{border-bottom:0;padding-bottom:8px}
+.chat-panel .powered{padding-bottom:calc(9px + env(safe-area-inset-bottom,0px))}
+.chat-panel{background:#100a0b}
+.chat-panel :is(.messages,.quick){background:#0f0e0c}
